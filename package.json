@@ -1,0 +1,1 @@
+{"dependencies":{"ws":"^8.18.0"},"description":"Minimal VLESS-over-WebSocket proxy node for PaaS deployment (MeroDeploy free tier)","engines":{"node":">=18"},"main":"server.js","name":"vless-node","scripts":{"start":"node server.js"},"version":"1.0.0"}
