@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Canary Paddle Checkout v2</title>
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+</head><body>
+<h1>Canary checkout v2</h1><div id="status">init</div>
+<script>
+var q = new URLSearchParams(location.search);
+var token = q.get('token'), txn = q.get('txn');
+Paddle.Environment.set('sandbox');
+Paddle.Initialize({ token: token, eventCallback: function(ev){ document.getElementById('status').textContent = JSON.stringify(ev); } });
+if (txn) { Paddle.Checkout.open({ transactionId: txn }); document.getElementById('status').textContent = 'opened ' + txn; }
+</script>
+</body></html>
