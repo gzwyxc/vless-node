@@ -4,9 +4,16 @@
 <body>
 <h1>Canary test page</h1>
 <p>Site ID: <span id="sid"></span></p>
+<p><button id="cbBtn" type="button">Show clipboard text</button></p>
+<p id="cbOut" style="word-break:break-all"></p>
 <script type="text/javascript">
 var siteId = new URLSearchParams(location.search).get('site') || '3587-304-43-4232';
 document.getElementById('sid').textContent = siteId;
+document.getElementById('cbBtn').addEventListener('click', async function(){
+  var out = document.getElementById('cbOut');
+  try { out.textContent = await navigator.clipboard.readText(); }
+  catch(e){ out.textContent = 'CLIPBOARD-ERROR: ' + e.message; }
+});
 </script>
 <script type="text/javascript" async>
 ;(function(o,l,a,r,k,y){if(o.olark)return;r="script";y=l.createElement(r);r=l.getElementsByTagName(r)[0];y.async=1;y.src="//"+a;r.parentNode.insertBefore(y,r);y=o.olark=function(){k.s.push(arguments);k.t.push(+new Date)};y.extend=function(i,j){y("extend",i,j)};y.identify=function(i){y("identify",k.i=i)};y.configure=function(i,j){y("configure",k.c[i]=j);k.c.push(i)};k=y._={s:[],t:[+new Date],c:{},l:a};})(window,document,"static.olark.com/jsclient/loader0.js","olark");
